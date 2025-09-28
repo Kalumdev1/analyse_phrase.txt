@@ -1,0 +1,31 @@
+Algorithme Analyse_Phrase
+
+Variables :
+    phrase : chaîne
+    i, longueur, nbMots, nbVoyelles : entier
+    caractere : caractère
+
+Début
+    Lire(phrase)              // phrase se termine obligatoirement par un point
+    longueur ← 0
+    nbMots ← 1                // car il y a toujours au moins un mot avant le point
+    nbVoyelles ← 0
+
+    Pour i ← 1 à longueurDe(phrase) faire
+        caractere ← phrase[i]
+        longueur ← longueur + 1
+
+        Si caractere = ' ' alors
+            nbMots ← nbMots + 1
+        FinSi
+
+        Si caractere ∈ {'a','e','i','o','u','y',
+                        'A','E','I','O','U','Y'} alors
+            nbVoyelles ← nbVoyelles + 1
+        FinSi
+    FinPour
+
+    Afficher "Longueur de la phrase = ", longueur
+    Afficher "Nombre de mots = ", nbMots
+    Afficher "Nombre de voyelles = ", nbVoyelles
+Fin
